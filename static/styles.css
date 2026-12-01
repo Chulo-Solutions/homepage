@@ -569,6 +569,13 @@ h1 .dim { color: var(--accent); }
 
 /* Editor visual */
 .hero-visual { position: relative; }
+.hero-lottie {
+  display: block;
+  width: 100%;
+  max-width: 500px;
+  aspect-ratio: 1;
+  margin: 0 auto;
+}
 .editor {
   position: relative;
   border-radius: 32px;

@@ -62,6 +62,10 @@ document.getElementById("mobileToggle")?.addEventListener("click", () => {
   document.getElementById("mobileMenu").classList.toggle("open");
 });
 
+// Decorative hero animation: show only the first frame for reduced-motion users.
+const heroLottie = document.querySelector("dotlottie-player");
+if (heroLottie && matchMedia("(prefers-reduced-motion: reduce)").matches) heroLottie.removeAttribute("autoplay");
+
 // Work filters (DOM already SSR'd)
 const workGrid = document.getElementById("workGrid");
 const filters = document.getElementById("filters");

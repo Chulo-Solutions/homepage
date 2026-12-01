@@ -20,6 +20,7 @@
 
 
       <div class="hero-visual">
+        <!-- Old editor visual kept for reference. To restore, delete the lottie player below and uncomment this block.
         <div class="editor">
           <div class="editor-header">
             <div class="editor-dots"><span></span><span></span><span></span></div>
@@ -60,6 +61,8 @@
             </div>
           </div>
         </div>
+        -->
+        <dotlottie-player class="hero-lottie" src="{{ get_url(path='hero.lottie') }}" background="transparent" speed="1" autoplay loop aria-hidden="true"></dotlottie-player>
         <div class="hero-actions">
           <button class="btn btn-white" data-scroll="cta">Start building →</button>
           <button class="btn btn-ghost" data-scroll="work">See our works</button>
