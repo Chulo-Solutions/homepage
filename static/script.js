@@ -53,13 +53,30 @@ document.querySelectorAll("[data-scroll]").forEach(btn => {
     const el = document.getElementById(id);
     el?.scrollIntoView({ behavior: "smooth" });
     setActiveNav(id);
-    document.getElementById("mobileMenu")?.classList.remove("open");
+    setMobileMenu(false);
   });
 });
 
 // Mobile menu toggle
-document.getElementById("mobileToggle")?.addEventListener("click", () => {
-  document.getElementById("mobileMenu").classList.toggle("open");
+const mobileToggle = document.getElementById("mobileToggle");
+const mobileMenu = document.getElementById("mobileMenu");
+function setMobileMenu(open) {
+  if (!mobileToggle || !mobileMenu) return;
+  mobileMenu.classList.toggle("open", open);
+  mobileToggle.setAttribute("aria-expanded", String(open));
+  mobileToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+}
+mobileToggle?.addEventListener("click", () => {
+  setMobileMenu(!mobileMenu.classList.contains("open"));
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && mobileMenu?.classList.contains("open")) {
+    setMobileMenu(false);
+    mobileToggle?.focus();
+  }
+});
+matchMedia("(min-width: 768px)").addEventListener("change", e => {
+  if (e.matches) setMobileMenu(false);
 });
 
 // Decorative hero animation: show only the first frame for reduced-motion users.
@@ -69,14 +86,23 @@ if (heroLottie && matchMedia("(prefers-reduced-motion: reduce)").matches) heroLo
 // Work filters (DOM already SSR'd)
 const workGrid = document.getElementById("workGrid");
 const filters = document.getElementById("filters");
+const filterStatus = document.getElementById("filterStatus");
 filters?.addEventListener("click", e => {
   const btn = e.target.closest(".filter");
   if (!btn) return;
-  filters.querySelectorAll(".filter").forEach(f => f.classList.toggle("active", f === btn));
-  const cat = btn.dataset.filter;
-  workGrid.querySelectorAll(".project-card").forEach(card => {
-    card.style.display = cat === "All" || card.dataset.category === cat ? "" : "none";
+  filters.querySelectorAll(".filter").forEach(f => {
+    const active = f === btn;
+    f.classList.toggle("active", active);
+    f.setAttribute("aria-pressed", String(active));
   });
+  const cat = btn.dataset.filter;
+  let shown = 0;
+  workGrid.querySelectorAll(".project-card").forEach(card => {
+    const visible = cat === "All" || card.dataset.category === cat;
+    card.style.display = visible ? "" : "none";
+    if (visible) shown++;
+  });
+  if (filterStatus) filterStatus.textContent = `${shown} project${shown === 1 ? "" : "s"} shown`;
 });
 
 // Testimonial slider (slides SSR'd; dots SSR'd)
@@ -87,12 +113,17 @@ const slideCount = track ? track.children.length : 0;
 function go(i) {
   current = (i + slideCount) % slideCount;
   track.style.transform = `translateX(-${current * 100}%)`;
-  dots?.querySelectorAll("button").forEach((b, j) => b.classList.toggle("active", j === current));
+  dots?.querySelectorAll("button").forEach((b, j) => {
+    const active = j === current;
+    b.classList.toggle("active", active);
+    if (active) b.setAttribute("aria-current", "true");
+    else b.removeAttribute("aria-current");
+  });
 }
 dots?.querySelectorAll("button").forEach((b, i) => b.addEventListener("click", () => go(i)));
 if (slideCount > 1 && !matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(() => go(current + 1), 4000);
 
-// Contact form -> /api/contact (Netlify edge function -> Slack)
+// Contact form -> /api/contact (Netlify edge function) or EmailJS (static/GitHub Pages)
 const contactForm = document.getElementById("contactForm");
 const formStatus = document.getElementById("formStatus");
 const formSubmit = document.getElementById("formSubmit");
@@ -115,18 +146,45 @@ contactForm?.addEventListener("submit", async e => {
   say("Sending…");
   formSubmit.disabled = true;
   try {
-    const res = await fetch("/api/contact", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({
-        name: field("name"),
-        email: field("email"),
-        message: field("message"),
-        website: field("website"),
-      }),
-    });
-    const data = await res.json().catch(() => null);
-    if (!res.ok) throw new Error(explain(res, data));
+    const payload = {
+      name: field("name"),
+      email: field("email"),
+      message: field("message"),
+      chulo_hp: field("chulo_hp"),
+    };
+    const emailjs = {
+      service: contactForm.dataset.emailjsService,
+      template: contactForm.dataset.emailjsTemplate,
+      key: contactForm.dataset.emailjsPublicKey,
+    };
+    let res, data;
+    if (emailjs.service || emailjs.template || emailjs.key) {
+      if (payload.chulo_hp) { contactForm.reset(); say("Sent - we'll reply soon.", "ok"); return; }
+      if (!emailjs.service || !emailjs.template || !emailjs.key
+        || emailjs.service.startsWith("YOUR_") || emailjs.template.startsWith("YOUR_") || emailjs.key.startsWith("YOUR_")) {
+        throw new Error("Email form is not configured yet.");
+      }
+      res = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          service_id: emailjs.service,
+          template_id: emailjs.template,
+          user_id: emailjs.key,
+          template_params: { ...payload, from_name: payload.name, reply_to: payload.email },
+        }),
+      });
+      data = await res.text().catch(() => "");
+      if (!res.ok) throw new Error(data || explain(res, null));
+    } else {
+      res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      data = await res.json().catch(() => null);
+      if (!res.ok) throw new Error(explain(res, data));
+    }
     contactForm.reset();
     say("Sent - we'll reply soon.", "ok");
   } catch (err) {

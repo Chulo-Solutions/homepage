@@ -14,13 +14,14 @@
           <p class="hero-lead">Mission critical systems where failure is not an option. Built for the real world, not a portfolio.</p>
         </div>
         <div>
-          <div class="filters" id="filters">
-            <button class="filter active" data-filter="All">All</button>
-            <button class="filter" data-filter="Computer Vision">Computer Vision</button>
-            <button class="filter" data-filter="Hardware">Hardware</button>
-            <button class="filter" data-filter="Logistics">Logistics</button>
-            <button class="filter" data-filter="Automation">Automation</button>
+          <div class="filters" id="filters" role="group" aria-label="Filter projects">
+            <button type="button" class="filter active" data-filter="All" aria-pressed="true">All</button>
+            <button type="button" class="filter" data-filter="Computer Vision" aria-pressed="false">Computer Vision</button>
+            <button type="button" class="filter" data-filter="Hardware" aria-pressed="false">Hardware</button>
+            <button type="button" class="filter" data-filter="Logistics" aria-pressed="false">Logistics</button>
+            <button type="button" class="filter" data-filter="Automation" aria-pressed="false">Automation</button>
           </div>
+          <p class="sr-only" id="filterStatus" role="status" aria-live="polite"></p>
         </div>
       </div>
       <div class="work-grid" id="workGrid">

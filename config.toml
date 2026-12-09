@@ -1,4 +1,4 @@
-base_url = "/"
+base_url = "https://chulo-solutions.com"
 title = "Chulo — Accelerated Engineering Teams"
 output_dir = "public"
 compile_sass = false

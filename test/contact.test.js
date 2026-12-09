@@ -50,7 +50,7 @@ assertEquals((await post({ ...good, email: "nope" })).status, 400);
 
 // 5. honeypot returns 200 (silently dropped) and never calls Slack
 called = 0;
-assertEquals((await post({ ...good, website: "http://spam" })).status, 200);
+assertEquals((await post({ ...good, chulo_hp: "http://spam" })).status, 200);
 assertEquals(called, 0);
 
 // 6. valid submission delivers
@@ -67,7 +67,7 @@ assertEquals((await post(good, "8.8.8.8")).status, 200);
 const leaks = await Promise.all([
   contact(new Request("https://x/api/contact")),
   post({ name: "Alex" }),
-  post({ ...good, website: "x" }),
+  post({ ...good, chulo_hp: "x" }),
 ]);
 for (const r of leaks) {
   const t = await r.text();

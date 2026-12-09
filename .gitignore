@@ -6,3 +6,4 @@ public/
 __pycache__/
 *.pyc
 .freebuff/
+.opencode/

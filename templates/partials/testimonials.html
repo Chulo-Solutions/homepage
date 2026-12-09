@@ -7,7 +7,7 @@
         <span class="label">What founders say</span>
         <div class="dots" id="testimonialDots">
           {% for t in portfolio.testimonials %}
-          <button class="{% if loop.first %}active{% endif %}" data-i="{{ loop.index0 }}"></button>
+          <button type="button" class="{% if loop.first %}active{% endif %}" data-i="{{ loop.index0 }}" aria-label="Show testimonial {{ loop.index }}"{% if loop.first %} aria-current="true"{% endif %}></button>
           {% endfor %}
         </div>
       </div>

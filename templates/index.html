@@ -9,15 +9,12 @@
   <meta property="og:description" content="We’re a small crew of seasoned builders pairing deep experience with cutting edge tools. We just step in, build the software right, and get it ready for live traffic, not just a flashy prototype.">
   <meta property="og:image" content="https://chulo-homepage.netlify.app/logo-light.png">
   <meta name="color-scheme" content="light dark">
-  <script>(function(){var m=document.querySelector('meta[name="color-scheme"]'),o;try{o=localStorage.getItem("theme")}catch(e){}if(o!=="light"&&o!=="dark")o=null;m.content=o||"light dark";document.documentElement.dataset.theme=o||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})()</script>
+  <script src="{{ get_url(path='theme-init.js') }}"></script>
   <link rel="icon" href="{{ get_url(path='favicon_io/favicon.ico') }}" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="{{ get_url(path='favicon_io/favicon-32x32.png') }}">
   <link rel="icon" type="image/png" sizes="16x16" href="{{ get_url(path='favicon_io/favicon-16x16.png') }}">
   <link rel="apple-touch-icon" href="{{ get_url(path='favicon_io/apple-touch-icon.png') }}">
   <link rel="stylesheet" href="{{ get_url(path='styles.css') }}">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;400;500;600;700;800&family=Schibsted+Grotesk:wght@400..900&display=swap" rel="stylesheet">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -30,9 +27,10 @@
   </script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <div class="grain"></div>
   {% include "partials/nav.html" %}
-  <main>
+  <main id="main">
   {% include "partials/hero.html" %}
   {% include "partials/services.html" %}
   {% include "partials/process.html" %}
@@ -42,6 +40,6 @@
   {% include "partials/footer.html" %}
 
   <script src="{{ get_url(path='script.js') }}"></script>
-  <script type="module" src="https://unpkg.com/@dotlottie/player-component@2.7.12/dist/dotlottie-player.mjs"></script>
+  <script type="module" src="{{ get_url(path='vendor/dotlottie-player.mjs') }}"></script>
 </body>
 </html>

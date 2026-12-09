@@ -33,6 +33,7 @@ if (!process.env.SLACK_WEBHOOK_URL) {
 
 const TYPES = {
   ".html": "text/html", ".css": "text/css", ".js": "text/javascript",
+  ".mjs": "text/javascript", ".woff2": "font/woff2",
   ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg",
   ".webp": "image/webp", ".avif": "image/avif", ".ico": "image/x-icon", ".json": "application/json",
 };
