@@ -9,12 +9,12 @@
   <meta property="og:description" content="We’re a small crew of seasoned builders pairing deep experience with cutting edge tools. We just step in, build the software right, and get it ready for live traffic, not just a flashy prototype.">
   <meta property="og:image" content="https://chulo-homepage.netlify.app/logo-light.png">
   <meta name="color-scheme" content="light dark">
-  <script src="{{ get_url(path='theme-init.js') }}"></script>
-  <link rel="icon" href="{{ get_url(path='favicon_io/favicon.ico') }}" sizes="any">
-  <link rel="icon" type="image/png" sizes="32x32" href="{{ get_url(path='favicon_io/favicon-32x32.png') }}">
-  <link rel="icon" type="image/png" sizes="16x16" href="{{ get_url(path='favicon_io/favicon-16x16.png') }}">
-  <link rel="apple-touch-icon" href="{{ get_url(path='favicon_io/apple-touch-icon.png') }}">
-  <link rel="stylesheet" href="{{ get_url(path='styles.css') }}">
+  <script src="{{ '/theme-init.js' | relative_url }}"></script>
+  <link rel="icon" href="{{ '/favicon_io/favicon.ico' | relative_url }}" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ '/favicon_io/favicon-32x32.png' | relative_url }}">
+  <link rel="icon" type="image/png" sizes="16x16" href="{{ '/favicon_io/favicon-16x16.png' | relative_url }}">
+  <link rel="apple-touch-icon" href="{{ '/favicon_io/apple-touch-icon.png' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/styles.css' | relative_url }}">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -29,17 +29,17 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="grain"></div>
-  {% include "partials/nav.html" %}
+  {% include nav.html %}
   <main id="main">
-  {% include "partials/hero.html" %}
-  {% include "partials/services.html" %}
-  {% include "partials/process.html" %}
-  {% include "partials/work.html" %}
-  {% include "partials/cta.html" %}
+  {% include hero.html %}
+  {% include services.html %}
+  {% include process.html %}
+  {% include work.html %}
+  {% include cta.html %}
   </main>
-  {% include "partials/footer.html" %}
+  {% include footer.html %}
 
-  <script src="{{ get_url(path='script.js') }}"></script>
-  <script type="module" src="{{ get_url(path='vendor/dotlottie-player.mjs') }}"></script>
+  <script src="{{ '/script.js' | relative_url }}"></script>
+  <script type="module" src="{{ '/vendor/dotlottie-player.mjs' | relative_url }}"></script>
 </body>
 </html>

@@ -1,8 +1,9 @@
-+++
-title = "Privacy Policy"
-description = "How Chulo Solutions collects, uses, and protects personal information."
-template = "page.html"
-+++
+---
+layout: page
+title: "Privacy Policy"
+description: "How Chulo Solutions collects, uses, and protects personal information."
+permalink: /privacy/
+---
 
 Chulo Solutions Pvt Ltd ("Chulo", "we", "us") provides software engineering services. This policy explains what personal information we collect through this website, why we collect it, and the choices you have.
 

@@ -1,5 +1,4 @@
-{% set copy_all = load_data(path="data/copy.toml") %}
-{% set copy = copy_all.copy %}
+{% assign copy = site.data.copy %}
   <section id="process" class="process">
     <div class="container">
       <div class="section-header process-header">
@@ -14,7 +13,7 @@
             <span class="process-num">01</span>
           </div>
           <h3>Delegate</h3>
-          <p>{{ copy.delegate }}</p>
+          <p>{{ copy.delegate | escape }}</p>
           <ul>
             <li>Goals → Epics → Slices</li>
             <li>Modern tech drafts code + tests</li>
@@ -33,7 +32,7 @@
             <span class="process-num">02</span>
           </div>
           <h3>Review</h3>
-          <p>{{ copy.review }}</p>
+          <p>{{ copy.review | escape }}</p>
           <ul>
             <li>Automated QA + lint</li>
             <li>Senior code review</li>
@@ -52,7 +51,7 @@
             <span class="process-num">03</span>
           </div>
           <h3>Own</h3>
-          <p>{{ copy.own }}</p>
+          <p>{{ copy.own | escape }}</p>
           <ul>
             <li>Ship → Observe</li>
             <li>Docs + handover</li>

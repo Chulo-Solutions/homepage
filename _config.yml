@@ -1,0 +1,26 @@
+title: "Chulo — Accelerated Engineering Teams"
+url: "https://chulo-solutions.com"
+baseurl: ""
+destination: public
+plugins:
+  - jekyll-sitemap
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - vendor/bundle
+  - node_modules
+  - netlify
+  - netlify.toml
+  - src
+  - test
+  - docs
+  - functions
+  - wrangler.toml
+  - dev-server.js
+  - dist
+  - site
+  - .env.example
+
+kramdown:
+  smart_quotes: ["apos", "apos", "quot", "quot"]
+  typographic_symbols: {}

@@ -1,9 +1,9 @@
 [build]
-  command = "zola --config zola.toml build"
+  command = "bundle exec jekyll build"
   publish = "public"
 
 [build.environment]
-  ZOLA_VERSION = "0.23.6"
+  RUBY_VERSION = "3.3.5"
 
 [[edge_functions]]
   function = "contact"

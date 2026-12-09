@@ -18,10 +18,12 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v5
-      - name: Install Zola
-        run: curl -sL https://github.com/getzola/zola/releases/download/v0.23.6/zola-v0.23.6-x86_64-unknown-linux-gnu.tar.gz | tar xz
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
       - name: Build
-        run: ./zola --config zola.toml build --base-url "https://chulo-solutions.com/homepage" --output-dir site --force
+        run: bundle exec jekyll build --baseurl "/homepage" --destination site
       - uses: actions/upload-pages-artifact@v4
         with:
           path: site

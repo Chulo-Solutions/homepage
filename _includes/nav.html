@@ -3,12 +3,12 @@
       <div class="nav-left">
         <a href="#" class="logo">
           <picture class="logo-light">
-            <source srcset="{{ get_url(path='logo-light.avif') }}" type="image/avif">
-            <img src="{{ get_url(path='logo-light.png') }}" alt="chulo">
+            <source srcset="{{ '/logo-light.avif' | relative_url }}" type="image/avif">
+            <img src="{{ '/logo-light.png' | relative_url }}" alt="chulo">
           </picture>
           <picture class="logo-dark">
-            <source srcset="{{ get_url(path='logo-dark.avif') }}" type="image/avif">
-            <img src="{{ get_url(path='logo-dark.png') }}" alt="chulo">
+            <source srcset="{{ '/logo-dark.avif' | relative_url }}" type="image/avif">
+            <img src="{{ '/logo-dark.png' | relative_url }}" alt="chulo">
           </picture>
         </a>
         <div class="nav-links">

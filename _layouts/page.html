@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ page.title | escape }} — CHULO SOLUTIONS</title>
+  <meta name="description" content="{{ page.description | escape }}">
+  <meta name="color-scheme" content="light dark">
+  <script src="{{ '/theme-init.js' | relative_url }}"></script>
+  <link rel="icon" href="{{ '/favicon_io/favicon.ico' | relative_url }}" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ '/favicon_io/favicon-32x32.png' | relative_url }}">
+  <link rel="icon" type="image/png" sizes="16x16" href="{{ '/favicon_io/favicon-16x16.png' | relative_url }}">
+  <link rel="apple-touch-icon" href="{{ '/favicon_io/apple-touch-icon.png' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/styles.css' | relative_url }}">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="grain"></div>
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a href="{{ '/' | relative_url }}" class="logo">
+        <picture class="logo-light">
+          <source srcset="{{ '/logo-light.avif' | relative_url }}" type="image/avif">
+          <img src="{{ '/logo-light.png' | relative_url }}" alt="chulo">
+        </picture>
+        <picture class="logo-dark">
+          <source srcset="{{ '/logo-dark.avif' | relative_url }}" type="image/avif">
+          <img src="{{ '/logo-dark.png' | relative_url }}" alt="chulo">
+        </picture>
+      </a>
+      <div class="legal-nav-actions">
+        <a class="btn btn-ghost" href="{{ '/' | relative_url }}">Back to home</a>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark theme"><span class="icon-moon"></span><span class="icon-sun">☀</span></button>
+      </div>
+    </div>
+  </nav>
+  <main id="main" class="legal">
+    <p class="legal-kicker">Legal</p>
+    <h1>{{ page.title | escape }}</h1>
+    <p class="legal-updated">Last updated: 2 December 2026</p>
+    {{ content }}
+  </main>
+  {% include footer.html %}
+  <script src="{{ '/script.js' | relative_url }}"></script>
+</body>
+</html>

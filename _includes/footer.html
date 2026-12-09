@@ -1,21 +1,20 @@
-{% set copy_all = load_data(path="data/copy.toml") %}
-{% set copy = copy_all.copy %}
-{% set home = get_url(path='@/_index.md') %}
+{% assign copy = site.data.copy %}
+{% assign home = '/' | relative_url %}
   <footer class="footer">
     <div class="container">
       <div class="footer-top">
         <div class="footer-brand">
           <div class="logo">
             <picture class="logo-light">
-              <source srcset="{{ get_url(path='logo-light.avif') }}" type="image/avif">
-              <img src="{{ get_url(path='logo-light.png') }}" alt="chulo">
+              <source srcset="{{ '/logo-light.avif' | relative_url }}" type="image/avif">
+              <img src="{{ '/logo-light.png' | relative_url }}" alt="chulo">
             </picture>
             <picture class="logo-dark">
-              <source srcset="{{ get_url(path='logo-dark.avif') }}" type="image/avif">
-              <img src="{{ get_url(path='logo-dark.png') }}" alt="chulo">
+              <source srcset="{{ '/logo-dark.avif' | relative_url }}" type="image/avif">
+              <img src="{{ '/logo-dark.png' | relative_url }}" alt="chulo">
             </picture>
           </div>
-          <p class="footer-tagline">{{ copy.footerTagline }}</p>
+          <p class="footer-tagline">{{ copy.footerTagline | escape }}</p>
         </div>
         <div class="footer-links">
           <div>
@@ -42,9 +41,9 @@
       <div class="footer-bottom">
         <span>© 2026 Chulo Solutions Pvt Ltd</span>
         <div class="footer-legal">
-          <a href="{{ get_url(path='@/privacy.md') }}">Privacy</a>
-          <a href="{{ get_url(path='@/terms.md') }}">Terms</a>
-          <a href="{{ get_url(path='@/accessibility.md') }}">Accessibility</a>
+          <a href="{{ '/privacy/' | relative_url }}">Privacy</a>
+          <a href="{{ '/terms/' | relative_url }}">Terms</a>
+          <a href="{{ '/accessibility/' | relative_url }}">Accessibility</a>
         </div>
       </div>
     </div>

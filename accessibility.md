@@ -1,8 +1,9 @@
-+++
-title = "Accessibility Statement"
-description = "Chulo Solutions' commitment to making this website accessible."
-template = "page.html"
-+++
+---
+layout: page
+title: "Accessibility Statement"
+description: "Chulo Solutions' commitment to making this website accessible."
+permalink: /accessibility/
+---
 
 Chulo Solutions wants everyone to be able to use this website. We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.1 Level AA.
 

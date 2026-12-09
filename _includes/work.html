@@ -1,6 +1,5 @@
-{% set copy_all = load_data(path="data/copy.toml") %}
-{% set copy = copy_all.copy %}
-{% set portfolio = load_data(path="data/portfolio.toml") %}
+{% assign copy = site.data.copy %}
+{% assign portfolio = site.data.portfolio %}
   <section id="work" class="work">
     <div class="work-bg"></div>
     <div class="container">
@@ -26,19 +25,19 @@
       </div>
       <div class="work-grid" id="workGrid">
         {% for p in portfolio.projects %}
-        <div class="project-card" data-category="{{ p.category }}">
+        <div class="project-card" data-category="{{ p.category | escape }}">
           <div class="project-image">
-            <div class="project-tag"><span class="dot"></span> {{ p.tag }}</div>
-            <img src="{{ get_url(path='portfolio/' ~ p.img) }}" alt="{{ p.title }}">
+            <div class="project-tag"><span class="dot"></span> {{ p.tag | escape }}</div>
+            <img src="{{ p.img | prepend: '/portfolio/' | relative_url }}" alt="{{ p.title | escape }}">
           </div>
           <div class="project-body">
-            <h3>{{ p.title }}</h3>
-            <p>{{ p.desc }}</p>
+            <h3>{{ p.title | escape }}</h3>
+            <p>{{ p.desc | escape }}</p>
             <div class="project-stack">
-              {% for t in p.stack %}<span>{{ t }}</span>{% endfor %}
+              {% for t in p.stack %}<span>{{ t | escape }}</span>{% endfor %}
             </div>
             <div class="project-metric">
-              <span class="metric-badge"><span class="dot"></span> {{ p.metric }}</span>
+              <span class="metric-badge"><span class="dot"></span> {{ p.metric | escape }}</span>
             </div>
           </div>
         </div>

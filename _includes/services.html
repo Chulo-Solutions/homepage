@@ -1,6 +1,5 @@
-{% set copy_all = load_data(path="data/copy.toml") %}
-{% set copy = copy_all.copy %}
-{% set portfolio = load_data(path="data/portfolio.toml") %}
+{% assign copy = site.data.copy %}
+{% assign portfolio = site.data.portfolio %}
   <section id="services" class="services">
     <div class="services-bg"></div>
     <div class="container">
@@ -13,18 +12,18 @@
       </div>
       <div class="service-list" id="serviceList">
         {% for s in portfolio.services %}
-        <div class="service-item" data-id="{{ s.id }}">
-          <span class="service-id">{{ s.id }}</span>
+        <div class="service-item" data-id="{{ s.id | escape }}">
+          <span class="service-id">{{ s.id | escape }}</span>
           <div class="service-body">
-            <h3 class="service-title">{{ s.title }}</h3>
-            <p class="service-desc">{{ s.desc }}</p>
+            <h3 class="service-title">{{ s.title | escape }}</h3>
+            <p class="service-desc">{{ s.desc | escape }}</p>
             <div class="service-tags">
-              {% for sub in s.subs %}<span>✓ {{ sub }}</span>{% endfor %}
+              {% for sub in s.subs %}<span>✓ {{ sub | escape }}</span>{% endfor %}
             </div>
           </div>
           <div class="service-outcome">
             <div class="outcome-label">Outcome</div>
-            <div class="outcome-text">{{ s.outcome }}</div>
+            <div class="outcome-text">{{ s.outcome | escape }}</div>
             <div class="outcome-bar"><span style="width:88%"></span></div>
           </div>
         </div>
