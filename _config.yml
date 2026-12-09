@@ -13,6 +13,7 @@ exclude:
   - netlify.toml
   - src
   - test
+  - worker
   - docs
   - functions
   - wrangler.toml
