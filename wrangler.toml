@@ -1,0 +1,6 @@
+# Cloudflare Pages project. Static site comes from public/ (built by zola);
+# /api/contact is served by the Pages Function in functions/api/contact.js.
+# Set SLACK_WEBHOOK_URL as a Pages environment variable (secret).
+name = "homepage"
+pages_build_output_dir = "./public"
+compatibility_date = "2026-12-09"
