@@ -1,5 +1,5 @@
 [build]
-  command = "zola build"
+  command = "zola build --config zola.toml"
   publish = "public"
 
 [build.environment]
