@@ -177,7 +177,7 @@ contactForm?.addEventListener("submit", async e => {
       data = await res.text().catch(() => "");
       if (!res.ok) throw new Error(data || explain(res, null));
     } else {
-      res = await fetch("/api/contact", {
+      res = await fetch(contactForm.getAttribute("action"), {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify(payload),
