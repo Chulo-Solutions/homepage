@@ -44,7 +44,8 @@ This website does not use advertising or analytics cookies. We use local storage
 
 We use:
 
-- **Netlify** to host the website and run the contact form endpoint. Netlify processes technical request data and may keep server logs.
+- **GitHub Pages** to host the website. GitHub processes technical request data and may keep server logs.
+- **Cloudflare** to run the contact form endpoint. Cloudflare processes your form submission and technical request data, and may keep server logs.
 - **Slack** to deliver contact form messages to our team. Your name, email address, and message are sent to our Slack workspace.
 
 These providers may process information outside Nepal. Where required, we use contractual or other safeguards for international transfers. We do not share your information with anyone else except where required by law or to protect our rights.

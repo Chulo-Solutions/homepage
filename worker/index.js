@@ -1,6 +1,6 @@
-// Cloudflare Worker: POST /  ->  Slack (shared logic in the contact function).
+// Cloudflare Worker: POST /  ->  Slack (logic in contact.js).
 // The site is served from GitHub Pages, so this adds CORS for those origins.
-import contact from "../netlify/edge-functions/contact.js";
+import contact from "./contact.js";
 
 const ALLOWED = ["https://chulo-solutions.com", "https://www.chulo-solutions.com"];
 

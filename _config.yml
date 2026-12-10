@@ -9,23 +9,15 @@ exclude:
   - Gemfile.lock
   - vendor/bundle
   - node_modules
-  - netlify
-  - netlify.toml
-  - src
   - test
   - worker
   - docs
-  - functions
-  - wrangler.toml
-  - dev-server.js
   - dist
   - site
-  - .env.example
 
 kramdown:
   smart_quotes: ["apos", "apos", "quot", "quot"]
   typographic_symbols: {}
 
 # URL of the Cloudflare Worker that relays the contact form to Slack
-# (leave empty to post to /api/contact on the same origin).
 contact_endpoint: "https://chulo-contact.rabin-s.workers.dev"

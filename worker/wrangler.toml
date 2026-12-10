@@ -1,6 +1,7 @@
 # Minimal Worker: only relays the contact form to Slack. No assets.
 # Deploy from this folder:  cd worker && npx wrangler deploy
 # Set the secret once:      npx wrangler secret put SLACK_WEBHOOK_URL
+# Local dev (npx wrangler dev): put SLACK_WEBHOOK_URL=... in worker/.dev.vars
 name = "chulo-contact"
 main = "index.js"
 compatibility_date = "2026-12-09"

@@ -2,12 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' {{ site.contact_endpoint }}; media-src 'self' blob:; worker-src 'self' blob:; form-action 'self' {{ site.contact_endpoint }}; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CHULO SOLUTIONS</title>
   <meta name="description" content="We’re a small crew of seasoned builders pairing deep experience with cutting edge tools. We just step in, build the software right, and get it ready for live traffic, not just a flashy prototype.">
   <meta property="og:title" content="CHULO SOLUTIONS">
   <meta property="og:description" content="We’re a small crew of seasoned builders pairing deep experience with cutting edge tools. We just step in, build the software right, and get it ready for live traffic, not just a flashy prototype.">
-  <meta property="og:image" content="https://chulo-homepage.netlify.app/logo-light.png">
+  <meta property="og:image" content="https://chulo-solutions.com/logo-light.png">
   <meta name="color-scheme" content="light dark">
   <script src="{{ '/theme-init.js' | relative_url }}"></script>
   <link rel="icon" href="{{ '/favicon_io/favicon.ico' | relative_url }}" sizes="any">

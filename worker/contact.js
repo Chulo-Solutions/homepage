@@ -1,7 +1,4 @@
-// Netlify/dev pass Deno.env; Cloudflare Workers pass env from the binding.
-const webhookFor = (env) =>
-  env?.SLACK_WEBHOOK_URL ??
-  (typeof Deno !== "undefined" ? Deno.env.get("SLACK_WEBHOOK_URL") : undefined);
+// Contact form -> Slack. env comes from the Worker binding (SLACK_WEBHOOK_URL secret).
 const COOLDOWN_MS = 60_000;
 
 // ponytail: in-memory Map, resets on cold start / redeploy. Move to a shared store
@@ -19,14 +16,11 @@ const clean = (s, max) => String(s ?? "").trim().slice(0, max);
 const md = (s) => s.replace(/[<>&]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;" }[c]));
 
 export default async function contact(request, env) {
-  const WEBHOOK = webhookFor(env);
+  const WEBHOOK = env?.SLACK_WEBHOOK_URL;
   if (request.method !== "POST") return json({ error: "Method not allowed" }, 405);
   if (!WEBHOOK) return json({ error: "Not configured" }, 500);
 
-  const ip =
-    request.headers.get("cf-connecting-ip") ??
-    request.headers.get("x-nf-client-connection-ip") ??
-    "unknown";
+  const ip = request.headers.get("cf-connecting-ip") ?? "unknown";
   const prev = lastPost.get(ip) ?? 0;
   if (Date.now() - prev < COOLDOWN_MS) {
     return json({ error: "Please wait a minute before sending again." }, 429);

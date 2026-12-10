@@ -1,19 +1,18 @@
 // Verifies the guards that actually matter: honeypot, cooldown, validation,
 // and that no webhook URL ever reaches a response body.
-//   SLACK_WEBHOOK_URL=https://example.invalid/test node --experimental-strip-types test/contact.test.js
+//   node test/contact.test.js
 import assert from "node:assert/strict";
+import rawContact from "../worker/contact.js";
 
 const assertEquals = assert.deepStrictEqual;
-globalThis.Deno ??= { env: { get: (k) => process.env[k] } };
-process.env.SLACK_WEBHOOK_URL ??= "https://example.invalid/test";
-
-const { default: contact } = await import("../netlify/edge-functions/contact.js");
+const env = { SLACK_WEBHOOK_URL: "https://example.invalid/test" };
+const contact = (request) => rawContact(request, env);
 
 const post = (body, ip = "1.2.3.4") =>
   contact(
     new Request("https://x/api/contact", {
       method: "POST",
-      headers: { "x-nf-client-connection-ip": ip },
+      headers: { "cf-connecting-ip": ip },
       body: JSON.stringify(body),
     }),
   );
@@ -72,7 +71,7 @@ const leaks = await Promise.all([
 for (const r of leaks) {
   const t = await r.text();
   assert(!t.includes("hooks.slack.com"), `leaked webhook URL: ${t}`);
-  assert(!t.includes(Deno.env.get("SLACK_WEBHOOK_URL") ?? "@@none"), "leaked env value");
+  assert(!t.includes(env.SLACK_WEBHOOK_URL), "leaked env value");
 }
 
 // 10. Slack markup from a submitter is escaped, not interpreted

@@ -1,4 +1,4 @@
-// UI-only. Content is SSR'd by Zola — no data, no templates.
+// UI-only. Content is rendered by Jekyll — no data, no templates.
 
 // Theme toggle (system default, persisted override)
 const themeToggle = document.getElementById("themeToggle");
@@ -123,7 +123,7 @@ function go(i) {
 dots?.querySelectorAll("button").forEach((b, i) => b.addEventListener("click", () => go(i)));
 if (slideCount > 1 && !matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(() => go(current + 1), 4000);
 
-// Contact form -> /api/contact (Netlify edge function) or EmailJS (static/GitHub Pages)
+// Contact form -> Cloudflare Worker (form action) -> Slack
 const contactForm = document.getElementById("contactForm");
 const formStatus = document.getElementById("formStatus");
 const formSubmit = document.getElementById("formSubmit");
@@ -152,39 +152,13 @@ contactForm?.addEventListener("submit", async e => {
       message: field("message"),
       chulo_hp: field("chulo_hp"),
     };
-    const emailjs = {
-      service: contactForm.dataset.emailjsService,
-      template: contactForm.dataset.emailjsTemplate,
-      key: contactForm.dataset.emailjsPublicKey,
-    };
-    let res, data;
-    if (emailjs.service || emailjs.template || emailjs.key) {
-      if (payload.chulo_hp) { contactForm.reset(); say("Sent - we'll reply soon.", "ok"); return; }
-      if (!emailjs.service || !emailjs.template || !emailjs.key
-        || emailjs.service.startsWith("YOUR_") || emailjs.template.startsWith("YOUR_") || emailjs.key.startsWith("YOUR_")) {
-        throw new Error("Email form is not configured yet.");
-      }
-      res = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({
-          service_id: emailjs.service,
-          template_id: emailjs.template,
-          user_id: emailjs.key,
-          template_params: { ...payload, from_name: payload.name, reply_to: payload.email },
-        }),
-      });
-      data = await res.text().catch(() => "");
-      if (!res.ok) throw new Error(data || explain(res, null));
-    } else {
-      res = await fetch(contactForm.getAttribute("action"), {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      data = await res.json().catch(() => null);
-      if (!res.ok) throw new Error(explain(res, data));
-    }
+    const res = await fetch(contactForm.getAttribute("action"), {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json().catch(() => null);
+    if (!res.ok) throw new Error(explain(res, data));
     contactForm.reset();
     say("Sent - we'll reply soon.", "ok");
   } catch (err) {

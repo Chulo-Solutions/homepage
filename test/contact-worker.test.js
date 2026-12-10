@@ -1,5 +1,5 @@
 // CORS + routing for worker/index.js
-//   node --experimental-strip-types test/contact-worker.test.js
+//   node test/contact-worker.test.js
 import assert from "node:assert/strict";
 const { default: w } = await import("../worker/index.js");
 const env = { SLACK_WEBHOOK_URL: "https://example.invalid/test" };
