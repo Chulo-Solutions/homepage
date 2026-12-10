@@ -1,5 +1,12 @@
 ---
+layout: page
+title: "Page not found"
+description: "The page you were looking for does not exist."
 permalink: /404.html
 sitemap: false
+main_class: notfound
 ---
-<!doctype html><title>404 Not Found</title><h1>404 Not Found</h1>
+<dotlottie-player class="notfound-lottie" src="{{ '/404.lottie' | relative_url }}" background="transparent" speed="1" autoplay loop aria-hidden="true"></dotlottie-player>
+<p>This page may have moved, or the link was mistyped.</p>
+<a class="btn btn-accent" href="{{ '/' | relative_url }}">Back to home →</a>
+<script type="module" src="{{ '/vendor/dotlottie-player.mjs' | relative_url }}"></script>

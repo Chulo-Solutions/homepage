@@ -52,7 +52,7 @@ export default async function contact(request, env) {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({
-        text: `New build enquiry from ${name} (${email})`,
+        text: `New build enquiry from ${md(name)} (${md(email)})`,
         blocks: [
           {
             type: "section",

@@ -5,7 +5,6 @@ __pycache__/
 *.pyc
 .freebuff/
 .opencode/
-dist/
 
 _site/
 public/

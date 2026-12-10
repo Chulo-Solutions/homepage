@@ -3,6 +3,8 @@ layout: page
 title: "Terms of Service"
 description: "The terms that apply to your use of the Chulo Solutions website."
 permalink: /terms/
+kicker: "Legal"
+updated: "2 December 2026"
 ---
 
 These terms govern your use of the Chulo Solutions website. By using the site, you agree to them. If you do not agree, please do not use the site.

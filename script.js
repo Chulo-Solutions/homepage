@@ -2,16 +2,7 @@
 
 // Theme toggle (system default, persisted override)
 const themeToggle = document.getElementById("themeToggle");
-const themeMeta = document.querySelector('meta[name="color-scheme"]');
-const mqlDark = matchMedia("(prefers-color-scheme: dark)");
-function themeOverride() {
-  try { const t = localStorage.getItem("theme"); return t === "light" || t === "dark" ? t : null; } catch (e) { return null; }
-}
-function applyTheme() {
-  const o = themeOverride();
-  if (themeMeta) themeMeta.content = o || "light dark";
-  document.documentElement.dataset.theme = o || (mqlDark.matches ? "dark" : "light");
-}
+const { override: themeOverride, apply: applyTheme, dark: mqlDark } = window.chuloTheme;
 function setThemeOverride(o) {
   try {
     if (o) localStorage.setItem("theme", o);

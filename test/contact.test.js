@@ -75,8 +75,8 @@ for (const r of leaks) {
 }
 
 // 10. Slack markup from a submitter is escaped, not interpreted
-assertEquals((await post({ ...good, message: "Ping <!here> & <@U123>" }, "7.7.7.7")).status, 200);
-assert(!lastBody.includes("<!here>"), `unescaped Slack markup: ${lastBody}`);
+assertEquals((await post({ name: "<!channel>", email: "<!here>@x.io", message: "Ping <!here> & <@U123>" }, "7.7.7.7")).status, 200);
+assert(!/<!(here|channel)>/.test(lastBody), `unescaped Slack markup: ${lastBody}`);
 assert(lastBody.includes("&lt;!here&gt;") && lastBody.includes("&amp;"), "markup not escaped");
 
 // 11. a failed delivery does not rate-limit the sender
