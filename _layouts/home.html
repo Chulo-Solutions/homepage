@@ -5,11 +5,18 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' {{ site.contact_endpoint }}; media-src 'self' blob:; worker-src 'self' blob:; form-action 'self' {{ site.contact_endpoint }}; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CHULO SOLUTIONS</title>
-  <meta name="description" content="{{ site.description | escape }}">
-  <meta property="og:title" content="CHULO SOLUTIONS">
-  <meta property="og:description" content="{{ site.description | escape }}">
-  <meta property="og:image" content="https://chulo-solutions.com/logo-light.png">
+  <title>{{ site.title | escape }}</title>
+  <meta name="description" content="{{ site.meta_description | escape }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:site_name" content="Chulo Solutions">
+  <meta property="og:title" content="{{ site.title | escape }}">
+  <meta property="og:description" content="{{ site.meta_description | escape }}">
+  <meta property="og:image" content="{{ '/og-image.png' | absolute_url }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="color-scheme" content="light dark">
   <script src="{{ '/theme-init.js' | relative_url }}"></script>
   <link rel="icon" href="{{ '/favicon_io/favicon.ico' | relative_url }}" sizes="any">
@@ -21,9 +28,20 @@
   {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
-    "name": "chulo solutions",
+    "name": "Chulo Solutions",
     "url": "https://chulo-solutions.com/",
-    "description": "{{ site.description | escape }}",
+    "logo": "{{ '/logo-light.png' | absolute_url }}",
+    "image": "{{ '/og-image.png' | absolute_url }}",
+    "description": "{{ site.meta_description | escape }}",
+    "email": "contact@chulo-solutions.com",
+    "telephone": "+977-9801858136",
+    "address": { "@type": "PostalAddress", "addressCountry": "NP" },
+    "hasMap": "https://maps.app.goo.gl/1Hj6v4MGVYKP28BZ9",
+    "sameAs": [
+      "https://www.facebook.com/chulo.solutions/",
+      "https://www.instagram.com/chulosolutions/",
+      "https://www.linkedin.com/company/chulo-solution/"
+    ],
     "areaServed": "Worldwide"
   }
   </script>

@@ -1251,7 +1251,7 @@ h1 .dim { color: var(--accent); }
   font-size: 13px;
 }
 @media (min-width: 768px) {
-  .footer-links { grid-template-columns: repeat(3, 1fr); }
+  .footer-links { grid-template-columns: repeat(4, 1fr); }
 }
 .footer-links h3 {
   color: var(--cta-text);
